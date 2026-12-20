@@ -2,7 +2,7 @@
 
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/me.geso.jdbcquerylog/jdbc-querylog/badge.svg)](https://maven-badges.herokuapp.com/maven-central/me.geso.jdbcquerylog/jdbc-querylog)
 [![javadoc.io](https://javadocio-badges.herokuapp.com/me.geso.jdbcquerylog/jdbc-querylog/badge.svg)](https://javadocio-badges.herokuapp.com/me.geso.jdbcquerylog/jdbc-querylog)
-[![Circle CI](https://circleci.com/gh/tokuhirom/jdbc-querylog.svg?style=svg)](https://circleci.com/gh/tokuhirom/jdbc-querylog)
+[![CI](https://github.com/tokuhirom/jdbc-querylog/actions/workflows/ci.yml/badge.svg)](https://github.com/tokuhirom/jdbc-querylog/actions/workflows/ci.yml)
 
 jdbc-querylog is a JDBC driver, which provides hook points to trace all queries.
 
@@ -128,6 +128,15 @@ You can get following values for each got rows:
 ## Install
 
 You can install this library from maven central.
+
+## Development
+
+    ./gradlew build
+    ./gradlew :sample:run
+
+Gradle needs JDK 17 or later to run; the libraries themselves are compiled for Java 8.
+
+Publishing a GitHub release runs `.github/workflows/release.yml`, which publishes `jdbc-querylog` and `jdbc-tracer` with the release tag (e.g. `0.2.1`) as the version to Maven Central through the Central Portal. It needs the `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `GPG_KEY_ID`, `GPG_PRIVATE_KEY` and `GPG_PASSWORD` secrets.
 
 ## SEE ALSO
 

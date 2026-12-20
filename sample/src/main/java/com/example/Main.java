@@ -14,8 +14,8 @@ public class Main {
         // create fixture data.
         try (Connection fixtureConn = DriverManager.getConnection("jdbc:h2:mem:test")) {
             try (Statement stmt = fixtureConn.createStatement()) {
-                stmt.executeUpdate("CREATE TABLE IF NOT EXISTS user (id int PRIMARY KEY, name varchar(255))");
-                stmt.executeUpdate("INSERT INTO user (id, name) values (1, 'John'), (2, 'nick')");
+                stmt.executeUpdate("CREATE TABLE IF NOT EXISTS users (id int PRIMARY KEY, name varchar(255))");
+                stmt.executeUpdate("INSERT INTO users (id, name) values (1, 'John'), (2, 'nick')");
             }
             doMain();
         }
@@ -43,12 +43,12 @@ public class Main {
         });
 
         try (Connection conn = DriverManager.getConnection("jdbc:querylog:h2:mem:test")) {
-            try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM user WHERE id=?")) {
+            try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM users WHERE id=?")) {
                 stmt.setInt(1, 1);
                 try (ResultSet resultSet = stmt.executeQuery()) {
                 }
             }
-            try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM user")) {
+            try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM users")) {
                 try (ResultSet resultSet = stmt.executeQuery()) {
                 }
             }
