@@ -37,9 +37,10 @@ subprojects {
     // CI runs the tests on each LTS JDK. Pass -PtestJavaVersion=8 (etc.) to run them on that JDK
     // through a Gradle toolchain instead of the JDK running Gradle.
     val testJavaVersion = providers.gradleProperty("testJavaVersion")
+    val javaToolchains = the<JavaToolchainService>()
     tasks.withType<Test>().configureEach {
         if (testJavaVersion.isPresent) {
-            javaLauncher = the<JavaToolchainService>().launcherFor {
+            javaLauncher = javaToolchains.launcherFor {
                 languageVersion = JavaLanguageVersion.of(testJavaVersion.get())
             }
         }
